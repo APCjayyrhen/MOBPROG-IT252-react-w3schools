@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback, useTransition, useContext, Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, Navigate } from 'react-router-dom';
 import { ThemeProvider, ThemeContext } from './context/ThemeContext';
 import headerStyles from './components/Header.module.css';
 import LegacyBadge from './components/LegacyBadge';
@@ -118,7 +118,7 @@ const PortfolioContent = () => {
       <header className={`${headerStyles.headerBanner} ${state.darkMode ? headerStyles.headerDark : ''}`}>
         <h1 className={headerStyles.title}>Personal Profile Web page</h1>
         <nav className={headerStyles.navLinks}>
-          <Link to="/" className={`${headerStyles.link} ${state.darkMode ? headerStyles.linkDark : ''}`}>
+          <Link to="/home" className={`${headerStyles.link} ${state.darkMode ? headerStyles.linkDark : ''}`}>
             Profile
           </Link>
           <Link to="/contact" className={`${headerStyles.link} ${state.darkMode ? headerStyles.linkDark : ''}`}>
@@ -138,8 +138,10 @@ const PortfolioContent = () => {
 
       <main className="container" style={{ flex: 1 }}>
         <Routes>
+          <Route path="/" element={<Navigate to="/home" replace />} />
+
           <Route
-            path="/"
+            path="/home"
             element={
               <>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
