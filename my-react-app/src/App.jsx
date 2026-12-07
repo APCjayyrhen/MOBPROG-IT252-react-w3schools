@@ -237,10 +237,9 @@ const PortfolioContent = () => {
 export default function App() {
   return (
     <ThemeProvider>
-      <Router basename={import.meta.env.BASE_URL}>
+      <Router>
         <PortfolioContent />
       </Router>
     </ThemeProvider>
   );
-}
 }
